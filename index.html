@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>114-2 高三科技應用專題作品集 - 30907 蔡宇涵</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary-color: #a8dadc;
+            --secondary-color: #457b9d;
+            --accent-color: #ffb7c5; /* 可愛的美樂蒂粉 */
+            --bg-color: #f8f9fa;
+            --text-color: #2b2d42;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 10% 20%, rgba(168, 218, 220, 0.2) 0%, rgba(255, 183, 197, 0.1) 90%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- 上方主題橫幅 --- */
+        header {
+            height: 80px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            z-index: 100;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            letter-spacing: 2px;
+        }
+
+        /* --- 主要內容區塊 --- */
+        main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* --- 左側選單 --- */
+        nav {
+            width: 280px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border-right: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-item {
+            padding: 15px 20px;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--secondary-color);
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-left: 5px solid transparent;
+        }
+
+        .nav-item:hover {
+            transform: translateX(10px);
+            border-left: 5px solid var(--accent-color);
+            background: #fffafa;
+        }
+
+        .nav-item.active {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateX(10px);
+        }
+
+        /* --- 右側內容顯示區 --- */
+        #content-area {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 900px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-link:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+
+        .insight-box {
+            background: #f1f8f9;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 5px solid var(--primary-color);
+            cursor: help;
+        }
+
+        /* --- 故事感彈出視窗 --- */
+        #modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+        }
+
+        .step-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--primary-color);
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header class="animate__animated animate__fadeInDown">
+    <h1>✨ 114-2 高三科技應用專題作品集 - 30907 蔡宇涵</h1>
+</header>
+
+<main>
+    <nav class="animate__animated animate__fadeInLeft">
+        <div class="nav-item active" onclick="showContent('welcome')">🏠 進入數位實驗室</div>
+        <div class="nav-item" onclick="showContent('game')">🎮 網頁遊戲：美樂蒂</div>
+        <div class="nav-item" onclick="showContent('3d')">🎨 3D作品：美樂蒂</div>
+        <div class="nav-item" onclick="showContent('reflection')">📝 學習反思與總結</div>
+    </nav>
+
+    <section id="content-area">
+        <div id="welcome" class="card active animate__animated animate__zoomIn">
+            <h2>歡迎來到宇涵的科技實驗室</h2>
+            <p>在這裡，我將科技轉化為創意，把瑣碎的代碼與零件，編織成心目中的美樂蒂世界。</p>
+            <p style="margin-top: 15px; color: #666;">請點擊左側選單，探索我的冒險歷程。</p>
+            <img src="https://img.icons8.com/illustrations/external-pack-flat-icons-maxicons/512/external-technology-future-technology-pack-flat-icons-maxicons.png" style="width: 100%; max-width: 300px; display: block; margin: 30px auto;">
+        </div>
+
+        <div id="game" class="card animate__animated animate__fadeInRight">
+            <h2>🎮 網頁遊戲：美樂蒂</h2>
+            <p>這是一個利用 Google AI Studio 輔助開發的互動網頁遊戲。</p>
+            <div class="insight-box" onclick="showAlert('創作幕後', '雖然有 AI 幫忙，但過程真的非常瑣碎且複雜，碰到了非常多的難關，還好一一解決，最後也得到滿滿的成就感！')">
+                💡 <strong>創作心得 (點擊查看詳情)</strong>
+                <p>過程瑣碎且充滿挑戰，但最終的成就感無可取代...</p>
+            </div>
+            <a href="https://yhn07.github.io/game/ai_studio_code.html" target="_blank" class="btn-link">開啟遊戲頁面 →</a>
+        </div>
+
+        <div id="3d" class="card animate__animated animate__fadeInRight">
+            <h2>🎨 3D作品集A：美樂蒂</h2>
+            <p><strong>作品簡介：</strong>一隻在電臀的美樂蒂</p>
+            <p>這個作品是使用 <strong>Monster Mash</strong> 完成的。因為我很喜歡美樂蒂，我發現玩弄它的尾巴很可愛。</p>
+            <div class="insight-box" onclick="showAlert('設計靈感', '3D建模最有趣的地方在於賦予平面圖片生命力，特別是調整動態的那一刻！')">
+                💡 <strong>關於動態設計</strong>
+                <p>點擊查看為什麼我選擇開發這項作品...</p>
+            </div>
+            <a href="https://yhn07.github.io/3d/" target="_blank" class="btn-link">檢視 3D 模型 →</a>
+        </div>
+
+        <div id="reflection" class="card animate__animated animate__fadeInRight">
+            <h2>📝 學習反思與總結</h2>
+            <p>這門課程不僅是技術的累積，更是一場關於解決問題的修煉。</p>
+            <div style="margin: 20px 0;">
+                <span class="step-tag">1. Monster Mash & Polycam 建模</span>
+                <span class="step-tag">2. AI Studio 遊戲開發</span>
+                <span class="step-tag">3. GitHub 網頁部署</span>
+                <span class="step-tag">4. Gemini 網站整合</span>
+            </div>
+            <p>其中，製作 3D 物件很有趣，Google AI Studio 生成網頁遊戲令我印象深刻。</p>
+            <div class="insight-box" onclick="showAlert('最難的一關', '我覺得最難的是網頁上傳到 GitHub 的過程，非常瑣碎，碰到了許多難關，但也學到最多！')">
+                🚩 <strong>最大的挑戰？(點擊查看)</strong>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="overlay" onclick="closeAlert()"></div>
+<div id="modal">
+    <h3 id="modal-title" style="color: var(--secondary-color); margin-bottom: 15px;"></h3>
+    <p id="modal-body" style="line-height: 1.6;"></p>
+    <button onclick="closeAlert()" style="margin-top: 20px; padding: 8px 20px; border: none; background: var(--secondary-color); color: white; border-radius: 5px; cursor: pointer;">關閉</button>
+</div>
+
+<script>
+    // 切換內容頁面
+    function showContent(id) {
+        // 更新選單狀態
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        event.currentTarget.classList.add('active');
+
+        // 切換卡片顯示並加入動畫
+        document.querySelectorAll('.card').forEach(card => {
+            card.classList.remove('active', 'animate__fadeInRight');
+        });
+        
+        const activeCard = document.getElementById(id);
+        activeCard.classList.add('active', 'animate__fadeInRight');
+    }
+
+    // 彈出提示視窗
+    function showAlert(title, text) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-body').innerText = text;
+        document.getElementById('modal').style.display = 'block';
+        document.getElementById('overlay').style.display = 'block';
+    }
+
+    function closeAlert() {
+        document.getElementById('modal').style.display = 'none';
+        document.getElementById('overlay').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
